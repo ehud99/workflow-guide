@@ -44,6 +44,7 @@ a{color:var(--turquesa)}
 .indice .marca img{display:block;width:100%;max-width:210px}
 .indice input{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--tinta)}
 .indice nav{display:flex;flex-direction:column;gap:14px}
+.indice [hidden]{display:none}
 .indice h2{font:600 11px/1 var(--titulo);letter-spacing:.09em;text-transform:uppercase;color:var(--tinta-2);margin:0 0 6px}
 .indice ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
 .indice a{display:block;padding:5px 10px;border-radius:8px;color:var(--tinta);text-decoration:none;font-size:14px;line-height:1.35;border-left:3px solid transparent}
@@ -130,7 +131,8 @@ figure.captura figcaption b{color:var(--tinta);font-family:var(--titulo);font-we
 
 dialog.lupa{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 dialog.lupa::backdrop{background:rgba(6,20,28,.82)}
-dialog.lupa img{display:block;max-width:96vw;max-height:88vh;border-radius:10px;background:#fff}
+.lupa-marco{overflow:auto;max-width:96vw;max-height:86vh;border-radius:10px;overscroll-behavior:contain}
+dialog.lupa img{display:block;max-width:none;width:auto;height:auto;background:#fff}
 dialog.lupa p{color:#fff;font-size:14px;margin:8px 0 0;text-align:center}
 dialog.lupa button{position:fixed;top:14px;right:16px;font:600 14px var(--titulo);padding:8px 14px;border-radius:999px;border:0;background:#fff;color:#0c2433;cursor:pointer}
 footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
@@ -142,6 +144,19 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   .indice nav{max-height:38vh;overflow-y:auto}
   .portada{grid-template-columns:minmax(0,1fr)}
   .con-movil{grid-template-columns:minmax(0,1fr)}
+}
+.subir{display:none}
+@media (max-width:920px){
+  .subir{display:block;position:fixed;right:14px;bottom:14px;z-index:15;font:600 14px/1 var(--titulo);padding:12px 16px;border-radius:999px;background:var(--turquesa);color:var(--papel);text-decoration:none;box-shadow:var(--sombra)}
+}
+@media (max-width:640px){
+  .tabla{border:0;overflow:visible}
+  .tabla table,.tabla tbody,.tabla tr,.tabla td{display:block;width:100%}
+  .tabla thead{display:none}
+  .tabla tr{border:1px solid var(--linea);border-radius:12px;padding:6px 0;margin-bottom:10px}
+  .tabla td{border-bottom:0;padding:5px 12px;overflow-wrap:anywhere}
+  .tabla td:empty{display:none}
+  .tabla td[data-col]::before{content:attr(data-col);display:block;font:600 11.5px/1.5 var(--titulo);letter-spacing:.03em;text-transform:uppercase;color:var(--tinta-2)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -157,26 +172,28 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <nav id="indice">
     <div><h2>Empezar</h2><ul>
       <li><a href="#bienvenida">Qué es Khipa</a></li>
-      <li><a href="#conceptos">Conceptos en un minuto</a></li>
-      <li><a href="#entrar">Entrar y moverte</a></li>
+      <li><a href="#por-donde">Por dónde empezar</a></li>
+      <li><a href="#conceptos" data-buscar="bpm workflow instancia expediente">Conceptos en un minuto</a></li>
+      <li><a href="#primer-tramite" data-buscar="ejemplo tutorial primer dia">Tu primer trámite</a></li>
+      <li><a href="#entrar" data-buscar="clave contraseña login idioma perfil cerrar sesion salir">Entrar y moverte</a></li>
       <li><a href="#menu">El menú por módulos</a></li>
-      <li><a href="#roles">Roles y permisos</a></li>
+      <li><a href="#roles" data-buscar="permiso acceso">Roles y permisos</a></li>
     </ul></div>
     <div><h2>Motor de workflow</h2><ul>
       <li><a href="#iniciar">Iniciar un trámite</a></li>
       <li><a href="#seguimiento">Seguimiento</a></li>
-      <li><a href="#consola">Consola de instancias</a></li>
-      <li><a href="#calendario">Calendario laboral</a></li>
-      <li><a href="#ausencias">Ausencias y límites</a></li>
+      <li><a href="#consola" data-buscar="reasignar suspender">Consola de trámites</a></li>
+      <li><a href="#calendario" data-buscar="feriado horario">Calendario laboral</a></li>
+      <li><a href="#ausencias" data-buscar="delegar reemplazo vacaciones suplente">Ausencias y límites</a></li>
     </ul></div>
     <div><h2>Gestión documental</h2><ul>
       <li><a href="#repositorio">El repositorio</a></li>
       <li><a href="#versionar">Subir, versionar y bloquear</a></li>
-      <li><a href="#compartir">Compartir y pedir acceso</a></li>
+      <li><a href="#compartir" data-buscar="permiso nivel">Compartir y pedir acceso</a></li>
       <li><a href="#firmas">Firmar y verificar</a></li>
       <li><a href="#colaborar">Comentarios y visor</a></li>
       <li><a href="#buscar">Buscar</a></li>
-      <li><a href="#captura">Captura y papelera</a></li>
+      <li><a href="#captura" data-buscar="correo imap casilla escaner restaurar">Captura y papelera</a></li>
       <li><a href="#catalogos">Catálogos documentales</a></li>
       <li><a href="#retencion">Retención documental</a></li>
     </ul></div>
@@ -193,14 +210,14 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
       <li><a href="#versiones">Versiones</a></li>
     </ul></div>
     <div><h2>Aprobaciones</h2><ul>
-      <li><a href="#bandeja">La Bandeja</a></li>
-      <li><a href="#atender">Atender una tarea</a></li>
+      <li><a href="#bandeja" data-buscar="mis pendientes mis tareas">La Bandeja</a></li>
+      <li><a href="#atender" data-buscar="aprobar rechazar liberar mi tarea">Atender una tarea</a></li>
       <li><a href="#rapida">Aprobación rápida y móvil</a></li>
     </ul></div>
     <div><h2>Fiscal y cumplimiento</h2><ul>
       <li><a href="#facturacion">Facturación y firmas</a></li>
       <li><a href="#tramite">Trámite documentario</a></li>
-      <li><a href="#mesa-de-partes">Mesa de partes virtual</a></li>
+      <li><a href="#mesa-de-partes" data-buscar="enlace publico ciudadano">Mesa de partes virtual</a></li>
     </ul></div>
     <div><h2>Comunicaciones</h2><ul>
       <li><a href="#comunicaciones">Comunicaciones</a></li>
@@ -215,12 +232,12 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     </ul></div>
     <div><h2>Administración</h2><ul>
       <li><a href="#puesta-en-marcha">Asistente de implementación</a></li>
-      <li><a href="#usuarios">Usuarios</a></li>
+      <li><a href="#usuarios" data-buscar="crear usuario invitar persona contraseña">Usuarios</a></li>
       <li><a href="#organizacion">Organización: áreas y jefes</a></li>
       <li><a href="#ajustes">Ajustes de Khipa</a></li>
     </ul></div>
     <div><h2>Integraciones</h2><ul>
-      <li><a href="#conexiones">Conexiones</a></li>
+      <li><a href="#conexiones" data-buscar="sftp credencial secreto">Conexiones</a></li>
       <li><a href="#integraciones">Integraciones</a></li>
     </ul></div>
     <div><h2>Inteligencia artificial</h2><ul>
@@ -241,21 +258,42 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
 <header class="portada" id="bienvenida">
   <div>
     <h1>Guía de uso de Khipa</h1>
-    <p>Khipa es una aplicación para <b>diseñar los procesos de tu empresa y gestionar sus documentos</b>. Dibujas un flujo de trabajo (workflow), lo publicas, y cada paso llega a la bandeja de quien debe atenderlo. Los documentos quedan ordenados en el expediente de cada trámite y en un repositorio con versiones, firmas, permisos y retención.</p>
-    <p>Esta guía está ordenada como el menú: un bloque por cada uno de los once módulos. Si es tu primera vez, sigue los seis pasos de abajo en orden. Los textos entre «comillas» son los que verás en pantalla.</p>
-    <div class="chips"><span class="chip">Versión 1.42</span><span class="chip">Procesos (BPM)</span><span class="chip">Gestión documental (ECM)</span><span class="chip n">Haz clic en una captura para ampliarla</span></div>
+    <p>Khipa es una aplicación para <b>diseñar los procesos de tu empresa y gestionar sus documentos</b> (BPM significa gestión de procesos de negocio; ECM, gestión de documentos de la empresa). Dibujas un flujo de trabajo (workflow), lo publicas, y cada paso llega a la bandeja de quien debe atenderlo. Los documentos quedan ordenados en el expediente de cada trámite y en un repositorio con versiones, firmas, permisos y retención.</p>
+    <p>Esta guía está ordenada como el menú: un bloque por cada uno de los once módulos. Si es tu primera vez, elige abajo qué vas a hacer y sigue ese camino. Los textos entre «comillas» son los que verás en pantalla.</p>
+    <div class="chips"><span class="chip">Versión 1.43</span><span class="chip">Procesos (BPM)</span><span class="chip">Gestión documental (ECM)</span><span class="chip n">Haz clic en una captura para ampliarla</span></div>
+    <p style="margin:14px 0 0;font-size:14px">Las capturas son de una cuenta con todos los permisos: tú puedes ver menos pestañas.</p>
   </div>
   <div class="logo"><img src="img/logo.webp" width="720" height="232" alt="Logotipo de Khipa"></div>
 </header>
 
-<nav class="ruta" aria-label="Recorrido de la guía">
-  <a href="#puesta-en-marcha"><b>Prepara la empresa</b><span>Asistente, usuarios, áreas y ajustes. Luego, el calendario y los tipos de documento.</span></a>
-  <a href="#procesos"><b>Crea un workflow</b><span>Desde una plantilla o dibujándolo en el modelador.</span></a>
-  <a href="#iniciar"><b>Trabaja los trámites</b><span>Iniciar, atender desde la bandeja y dar seguimiento.</span></a>
-  <a href="#repositorio"><b>Gestiona documentos</b><span>Versiones, firmas, permisos, búsqueda y retención.</span></a>
-  <a href="#tramite"><b>Atiende la mesa de partes</b><span>Expedientes de ventanilla y de la página pública.</span></a>
-  <a href="#consola"><b>Controla y mejora</b><span>Consola, indicadores, analítica, calidad y más.</span></a>
-</nav>
+<section class="tema" id="por-donde">
+  <h3>¿Qué vas a hacer en Khipa?</h3>
+  <p>Sigue solo tu camino. Si no sabes cuál es, empieza por el primero: es el de la mayoría.</p>
+  <h4>Atender y pedir trámites</h4>
+  <nav class="ruta" aria-label="Camino de quien atiende y pide trámites">
+    <a href="#entrar"><b>Entra</b><span>Tu correo, tu contraseña y el menú.</span></a>
+    <a href="#bandeja"><b>Abre tu Bandeja</b><span>Lo que espera por ti y hasta cuándo.</span></a>
+    <a href="#atender"><b>Atiende una tarea</b><span>Revisar, decidir y comentar.</span></a>
+    <a href="#iniciar"><b>Inicia un trámite</b><span>Pedir algo: una compra, unas vacaciones…</span></a>
+    <a href="#seguimiento"><b>Mira cómo va</b><span>En qué paso está y quién lo tiene.</span></a>
+  </nav>
+  <h4>Diseñar procesos</h4>
+  <nav class="ruta" aria-label="Camino de quien diseña procesos">
+    <a href="#conceptos"><b>Aprende los conceptos</b><span>Proceso, versión, trámite y tarea.</span></a>
+    <a href="#plantilla"><b>Parte de una plantilla</b><span>Un proceso listo para ajustar.</span></a>
+    <a href="#tarea"><b>Configura las tareas</b><span>Responsable, plazo y formulario.</span></a>
+    <a href="#validar"><b>Valida y prueba</b><span>Sin afectar a nadie, en el sandbox.</span></a>
+    <a href="#publicar"><b>Publica</b><span>Desde ahí ya se puede iniciar.</span></a>
+  </nav>
+  <h4>Administrar la empresa</h4>
+  <nav class="ruta" aria-label="Camino de quien administra la empresa">
+    <a href="#puesta-en-marcha"><b>Prepara la empresa</b><span>Asistente, usuarios, áreas y ajustes. Luego, el calendario y los tipos de documento.</span></a>
+    <a href="#primer-tramite"><b>Haz un trámite completo</b><span>De la plantilla a «Completado», paso a paso.</span></a>
+    <a href="#repositorio"><b>Ordena los documentos</b><span>Versiones, firmas, permisos, búsqueda y retención.</span></a>
+    <a href="#tramite"><b>Abre la mesa de partes</b><span>Expedientes de ventanilla y de la página pública.</span></a>
+    <a href="#consola"><b>Controla y mejora</b><span>Consola, indicadores, analítica, calidad y más.</span></a>
+  </nav>
+</section>
 
 <section class="tema" id="conceptos">
   <h3>Conceptos en un minuto</h3>
@@ -263,9 +301,9 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <div class="tarjetas">
     <div class="tarjeta"><b>Proceso</b>El workflow: un diagrama con sus pasos, formularios, responsables y plazos. Ejemplo: «Aprobación de compras».</div>
     <div class="tarjeta"><b>Versión</b>Cada proceso tiene un borrador que editas y versiones publicadas (v1, v2…). Solo lo publicado se puede ejecutar.</div>
-    <div class="tarjeta"><b>Instancia o trámite</b>Cada vez que alguien inicia un proceso nace una instancia con su número, por ejemplo <span class="ruta-url">COMPRAS-2026-000001</span>.</div>
+    <div class="tarjeta"><b>Trámite</b>Cada vez que alguien inicia un proceso nace un trámite con su número, por ejemplo <span class="ruta-url">COMPRAS-2026-000001</span>.</div>
     <div class="tarjeta"><b>Tarea</b>El trabajo que un paso le pide a una persona. Llega a su Bandeja con un plazo y un semáforo.</div>
-    <div class="tarjeta"><b>Expediente</b>Los documentos y comentarios de un trámite, reunidos en un solo lugar.</div>
+    <div class="tarjeta"><b>Expediente</b>Los documentos y comentarios de un trámite, reunidos en un solo lugar. En la mesa de partes se llama expediente a la solicitud completa que presenta una persona externa.</div>
     <div class="tarjeta"><b>Documento</b>Un archivo del repositorio, con sus versiones, metadatos, firmas, permisos e historial.</div>
   </div>
   <div class="flujo" aria-label="Ciclo de un workflow">
@@ -273,21 +311,39 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   </div>
 </section>
 
+<section class="tema" id="primer-tramite">
+  <h3>Tu primer trámite, de principio a fin</h3>
+  <div class="donde"><span class="rol">Administrador, con dos usuarios más</span></div>
+  <p>Este ejemplo recorre todo Khipa una vez con la plantilla «Aprobación de compras y gastos». Necesitas dos personas además de ti: una que pide la compra y otra que la aprueba.</p>
+  <ol class="pasos">
+    <li>En <a href="#organizacion">«Organización»</a> crea el área «Operaciones», ponle como «Jefe» a quien aprueba y agrega como miembro a quien pide. <b>Resultado:</b> «Área guardada».</li>
+    <li>En <a href="#plantilla">«Catálogo de plantillas»</a> abre «Aprobación de compras y gastos» y pulsa «Instalar». Como responsable de los cuatro puestos («Jefe inmediato», «Gerencia», «Finanzas» y «Compras») elige a la persona que aprueba: así un solo usuario completa la prueba. <b>Resultado:</b> se abre el «Borrador v1».</li>
+    <li>Pulsa <a href="#validar">«Validar»</a>. <b>Resultado:</b> «El diagrama se puede publicar.»</li>
+    <li>Pulsa <a href="#publicar">«Publicar»</a> y escribe el motivo. <b>Resultado:</b> «Versión 1 publicada».</li>
+    <li>Entra como la persona que pide. En <a href="#iniciar">«Seguimiento»</a> pulsa «Iniciar», elige el proceso, escribe «Compra de 5 laptops» y completa el formulario con un total menor de 5 000. <b>Resultado:</b> el trámite aparece con su número.</li>
+    <li>Entra como la persona que aprueba. En la <a href="#bandeja">«Bandeja»</a> abre la tarea «Aprobación del jefe» y pulsa «Aprobar». <b>Resultado:</b> «El proceso avanzó.»</li>
+    <li>Atiende la tarea siguiente, «Registro de la orden de compra». <b>Resultado:</b> el trámite queda en «Completado». Con un total mayor de 5 000 habrían aprobado antes Gerencia y Finanzas.</li>
+  </ol>
+  <div class="aviso">Al terminar, pon a los responsables de verdad: abre el proceso, pulsa «Nueva versión», cámbialos y publica.</div>
+</section>
+
 <section class="tema" id="entrar">
   <h3>Entrar y moverte por la aplicación</h3>
   <ol class="pasos">
     <li>Abre la dirección de Khipa que te dio tu empresa. Llegas a la pantalla «Login».</li>
     <li>Escribe tu «Email» y tu «Contraseña» y pulsa «Iniciar sesión». Si no la recuerdas, usa «¿Has olvidado tu contraseña?».</li>
-    <li>Si es tu primer ingreso, la aplicación te pedirá cambiar la contraseña temporal.</li>
+    <li>Si es tu primer ingreso, abre antes el correo de invitación: su enlace lleva a «Crea tu contraseña» y sirve una sola vez.</li>
     <li>Si perteneces a varias empresas, cámbiala desde el selector de la cabecera.</li>
   </ol>
   <figure class="captura"><button type="button"><img src="img/login.webp" width="1440" height="900" alt="Pantalla de inicio de sesión de Khipa" loading="lazy"></button><figcaption><b>Inicio de sesión.</b> El acceso, los usuarios y los roles los administra la plataforma base (PartnerCore) sobre la que corre Khipa.</figcaption></figure>
   <h4>Lo que siempre tienes a la vista</h4>
   <ul class="lista">
-    <li><b>Menú lateral.</b> Busca con «Buscar en el menú…» o con <span class="ruta-url">Ctrl K</span>. Las pantallas de esta guía están bajo «Control General», repartidas en once módulos: ábrelos para ver sus entradas.</li>
+    <li><b>Menú lateral.</b> Busca con «Buscar en el menú…» o con <span class="ruta-url">Ctrl K</span>. Las pantallas de esta guía están bajo «Control General», repartidas en once módulos: ábrelos para ver sus entradas. Alrededor puedes ver grupos de la plataforma, como «Dashboard», «Administrativo» (usuarios y roles) y «Seguridad» (auditorías).</li>
     <li><b>Cabecera.</b> El selector de empresa, tu plan, el botón de tema claro u oscuro, la campana de notificaciones y tu cuenta.</li>
     <li><b>Campana.</b> Ahí llegan los avisos: tarea nueva, plazo por vencer, mención en un comentario. Cada aviso abre directamente el trámite o el documento.</li>
-    <li><b>Idiomas.</b> La aplicación está en español, inglés y portugués.</li>
+    <li><b>Idiomas.</b> La aplicación está en español, inglés y portugués. Cada persona elige el suyo en su perfil: abre tu cuenta, arriba a la derecha, y pulsa «Editar Perfil».</li>
+    <li><b>Ventanas con cambios.</b> Si cierras una ventana con algo escrito, Khipa pregunta antes de descartarlo.</li>
+    <li><b>Cerrar sesión.</b> Abre tu cuenta, arriba a la derecha, y pulsa «Salir». Hazlo siempre en un equipo compartido.</li>
   </ul>
   <div class="aviso"><b>¿No ves alguno de los módulos?</b> Aparecen solo en empresas cuyo plan los incluye y si tu rol tiene acceso. Si estás en la empresa correcta y sigue sin salir, pide a tu administrador que revise tu rol en «Permisos».</div>
 </section>
@@ -299,7 +355,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <div class="tabla"><table>
     <thead><tr><th>Módulo</th><th>Entradas del menú</th><th>Se abren desde ahí</th></tr></thead>
     <tbody>
-      <tr><td><a href="#m1">Motor de workflow</a></td><td>Seguimiento · Consola de instancias · Calendario laboral · Ausencias</td><td>Límites de aprobación</td></tr>
+      <tr><td><a href="#m1">Motor de workflow</a></td><td>Seguimiento · Consola de trámites · Calendario laboral · Ausencias</td><td>Límites de aprobación</td></tr>
       <tr><td><a href="#m2">Gestión documental</a></td><td>Documentos · Catálogos documentales · Retención documental</td><td>Buscar, Captura, Accesos, Indicadores, Papelera</td></tr>
       <tr><td><a href="#m3">Modelado BPM</a></td><td>Procesos · Publicaciones · Catálogo de plantillas</td><td>Catálogo de reglas, sandbox, comparar versiones</td></tr>
       <tr><td><a href="#m4">Aprobaciones</a></td><td>Bandeja</td><td>Aprobación rápida, Este dispositivo</td></tr>
@@ -312,7 +368,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
       <tr><td><a href="#m11">Inteligencia artificial</a></td><td>Asistente IA · Sugerencias de IA</td><td></td></tr>
     </tbody>
   </table></div>
-  <figure class="captura"><button type="button"><img src="img/menu.webp" width="290" height="1140" alt="Menú lateral con los once módulos y Modelado BPM desplegado" loading="lazy"></button><figcaption>Los módulos en el menú lateral, con «Modelado BPM» abierto.</figcaption></figure>
+  <figure class="captura"><button type="button"><img src="img/menu.webp" width="290" height="1087" alt="Menú lateral con los once módulos y Modelado BPM desplegado" loading="lazy"></button><figcaption>Los módulos en el menú lateral, con «Modelado BPM» abierto.</figcaption></figure>
   </div>
 </section>
 
@@ -322,16 +378,39 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <div class="tabla"><table>
     <thead><tr><th>Quién</th><th>Cómo lo reconoce Khipa</th><th>Qué puede</th></tr></thead>
     <tbody>
-      <tr><td>Administrador</td><td>Rol de administrador o propietario de la empresa</td><td>Todo: configurar, diseñar y publicar, ver todas las instancias, operar la consola, aprobar publicaciones, retención, ajustes y conexiones.</td></tr>
+      <tr><td>Administrador</td><td>Rol de administrador o propietario de la empresa</td><td>Todo: configurar, diseñar y publicar, ver todos los trámites, operar la consola, aprobar publicaciones, retención, ajustes y conexiones.</td></tr>
       <tr><td>Jefe de área</td><td>Figura como «Jefe» de un área en Organización</td><td>Consola e indicadores de sus áreas y subáreas, registrar ausencias de su equipo, recibir tareas escaladas y aprobar permisos temporales.</td></tr>
-      <tr><td>Usuario</td><td>Rol «USUARIO»</td><td>Iniciar trámites, atender su bandeja, seguir lo suyo y usar los documentos a los que tiene acceso. No diseña ni publica procesos.</td></tr>
+      <tr><td>Usuario</td><td>Rol «USUARIO»</td><td>Iniciar trámites, atender su bandeja, seguir lo suyo y usar los documentos a los que tiene acceso. De entrada también puede diseñar procesos, administrar áreas y lo documental, y gestionar trámites; un administrador se lo quita en «Roles». No publica procesos.</td></tr>
       <tr><td>Roles propios</td><td>«Analista de procesos», «Supervisor», «Coordinador de Calidad», «Auditor de calidad»</td><td>Combinaciones ya preparadas de los permisos de abajo.</td></tr>
     </tbody>
   </table></div>
-  <p>Además del rol, hay permisos finos que un administrador concede desde «Roles» y «Permisos»: «Diseñar procesos», «Publicar procesos», «Operar instancias», «Gestionar trámite», «Administrar trámite», «Gestionar calidad», «Ver analítica», «Administrar comunicaciones», «Administrar integraciones» y «Configurar IA», entre otros. Cada capítulo indica cuál necesita.</p>
+  <h4>Cómo se dan los permisos</h4>
+  <p>Los permisos se dan con el rol. Asigna «Analista de procesos» a quien diseña y publica; «Supervisor» a quien opera los trámites de todos y ve indicadores y analítica; «Coordinador de Calidad» o «Auditor de calidad» a quien lleva Calidad.</p>
+  <p>Para afinar, un administrador abre «Roles» y marca «Ver» o «Editar» en un módulo. No hay una casilla con el nombre del permiso: esta tabla dice cuál marcar.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Permiso</th><th>Módulo y casilla</th><th>En qué roles vale</th></tr></thead>
+    <tbody>
+      <tr><td>«Diseñar procesos»</td><td>Procesos, Editar</td><td>Cualquiera</td></tr>
+      <tr><td>«Gestionar trámite»</td><td>Trámite documentario, Editar</td><td>Cualquiera</td></tr>
+      <tr><td>Administrar áreas</td><td>Organización, Editar</td><td>Cualquiera</td></tr>
+      <tr><td>Administrar lo documental</td><td>Catálogos documentales, Editar</td><td>Cualquiera</td></tr>
+      <tr><td>«Publicar procesos»</td><td>Publicaciones, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>Operar los trámites de todos</td><td>Consola, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>Calendario y plazos</td><td>Calendario laboral, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>Ver indicadores</td><td>Indicadores, Ver</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>«Ver analítica»</td><td>Analítica, Ver</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>«Gestionar calidad»</td><td>Calidad, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>«Administrar trámite»</td><td>Configuración de trámite, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>Emitir comprobantes</td><td>Facturación, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>«Administrar comunicaciones»</td><td>Comunicaciones, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>«Administrar integraciones»</td><td>Integraciones, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+      <tr><td>«Configurar IA»</td><td>Asistente IA, Editar</td><td>Solo los cuatro de Khipa</td></tr>
+    </tbody>
+  </table></div>
+  <div class="aviso ojo"><b>«Solo los cuatro de Khipa»:</b> «Analista de procesos», «Supervisor», «Coordinador de Calidad» y «Auditor de calidad». Marcar uno de esos permisos en «USUARIO» o en un rol creado por tu empresa no tiene efecto. El administrador los tiene todos.</div>
 </section>
 
-<div class="parte" id="m1"><small>Módulo</small><h2>Motor de workflow</h2><p>Pone en marcha los procesos publicados: aquí inicias un trámite, ves por dónde va y, si administras, intervienes cuando algo se atasca. También define los días laborables y quién reemplaza a quién, que es con lo que se calculan los plazos.</p><p><b>En el menú:</b> Seguimiento · Consola de instancias · Calendario laboral · Ausencias.</p></div>
+<div class="parte" id="m1"><small>Módulo</small><h2>Motor de workflow</h2><p>Pone en marcha los procesos publicados: aquí inicias un trámite, ves por dónde va y, si administras, intervienes cuando algo se atasca. También define los días laborables y quién reemplaza a quién, que es con lo que se calculan los plazos.</p><p><b>En el menú:</b> Seguimiento · Consola de trámites · Calendario laboral · Ausencias.</p></div>
 
 <section class="tema" id="iniciar">
   <h3>Iniciar un trámite</h3>
@@ -339,25 +418,31 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <ol class="pasos">
     <li>En «Seguimiento» pulsa «Iniciar». Se abre «Iniciar un proceso».</li>
     <li>Elige el «Proceso». Escribe un «Título» que lo identifique («Compra de 5 laptops»), la «Descripción» y la «Prioridad».</li>
-    <li>Completa «Datos de la solicitud»: es el formulario del inicio. Los campos calculados dicen «Se calcula solo».</li>
+    <li>Completa «Datos de la solicitud»: es el formulario del inicio. Los campos calculados dicen «Se calcula solo». Si escribes un número con separadores («6,500»), debajo ves cómo se guarda; si no queda claro, Khipa te pide escribirlo de otra forma.</li>
     <li>Adjunta lo que pida el formulario. Con «Iniciar con documentos del repositorio» vinculas documentos que ya existen, sin copiarlos.</li>
-    <li>Pulsa «Iniciar». Se abre la página del trámite con su número y estado «En curso».</li>
+    <li>Pulsa «Iniciar». Se abre la página del trámite con su número. En «Seguimiento» aparece como «Iniciado» hasta que alguien atienda la primera tarea; luego, «En curso».</li>
   </ol>
-  <figure class="captura"><button type="button"><img src="img/iniciar.webp" width="1440" height="900" alt="Diálogo Iniciar un proceso" loading="lazy"></button><figcaption><b>«Iniciar un proceso».</b> El título es obligatorio; el formulario marca los campos que falten antes de dejarte iniciar.</figcaption></figure>
+  <figure class="captura"><button type="button"><img src="img/iniciar.webp" width="560" height="590" alt="Diálogo Iniciar un proceso" loading="lazy"></button><figcaption><b>«Iniciar un proceso».</b> El título es obligatorio; el formulario marca los campos que falten antes de dejarte iniciar.</figcaption></figure>
 </section>
 
 <section class="tema" id="seguimiento">
   <h3>Seguimiento: dónde va mi trámite</h3>
   <div class="donde"><code>Seguimiento</code></div>
-  <p>«Seguimiento» lista las instancias en las que participas. Busca por número o título y filtra por proceso, fechas y estado. Un administrador ve además la pestaña «Todas».</p>
-  <figure class="captura"><button type="button"><img src="img/seguimiento.webp" width="1150" height="823" alt="Lista de seguimiento de instancias" loading="lazy"></button><figcaption><b>Seguimiento.</b> Haz clic en una fila para abrir el trámite y ver en qué paso está y quién lo tiene.</figcaption></figure>
-  <p>Quien inició un trámite puede cancelarlo mientras esté en curso, con el botón «Cancelar instancia».</p>
+  <p>«Seguimiento» lista los trámites en los que participas. Busca por número o título y filtra por proceso, fechas y estado. Un administrador puede elegir «Todos» en vez de «Míos».</p>
+  <figure class="captura"><button type="button"><img src="img/seguimiento.webp" width="1150" height="823" alt="Lista de seguimiento de trámites" loading="lazy"></button><figcaption><b>Seguimiento.</b> Haz clic en el número o en el ojo para abrir el trámite y ver en qué paso está y quién lo tiene.</figcaption></figure>
+  <h4>Si te lo rechazan o te lo observan</h4>
+  <ul class="lista">
+    <li><b>Quedó en «Rechazado».</b> El trámite terminó. Ábrelo y lee el comentario en «Historial de tareas»; si corresponde, inicia otro con lo corregido.</li>
+    <li><b>Te lo devolvieron.</b> Si el proceso lo prevé, te llega una tarea a tu Bandeja: corrige el formulario y vuelve a enviarla.</li>
+    <li><b>Te mencionaron en una observación.</b> Respóndela en «Comentarios del expediente» o sube al expediente el documento que falta.</li>
+  </ul>
+  <p>Quien inició un trámite puede cancelarlo mientras esté en curso, con el botón «Cancelar trámite».</p>
 </section>
 
 <section class="tema" id="consola">
-  <h3>Consola de instancias</h3>
-  <div class="donde"><code>Consola de instancias</code><span class="rol">Administrador: toda la empresa · Jefe: sus áreas</span></div>
-  <figure class="captura"><button type="button"><img src="img/consola.webp" width="1150" height="823" alt="Consola de instancias con filtros y acciones" loading="lazy"></button><figcaption><b>Consola de instancias.</b> Filtros por estado, proceso, área, «Con tareas vencidas» y «Sin responsable».</figcaption></figure>
+  <h3>Consola de trámites</h3>
+  <div class="donde"><code>Consola de trámites</code><span class="rol">Administrador y Supervisor: toda la empresa · Jefe: sus áreas</span></div>
+  <figure class="captura"><button type="button"><img src="img/consola.webp" width="1150" height="823" alt="Consola de trámites con filtros y acciones" loading="lazy"></button><figcaption><b>Consola de trámites.</b> Filtros por estado, proceso, área, «Con tareas vencidas» y «Sin responsable».</figcaption></figure>
   <div class="tabla"><table>
     <thead><tr><th>Acción</th><th>Efecto</th></tr></thead>
     <tbody>
@@ -368,12 +453,13 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
       <tr><td>«Cancelar»</td><td>Termina el trámite sin completarlo.</td></tr>
     </tbody>
   </table></div>
+  <p>Un jefe de área abre en solo lectura los trámites que ve en su consola: revisa los datos, el seguimiento y el expediente, pero no atiende ni adjunta.</p>
   <p>Cuando una tarea vence sin atenderse, <b>escala</b> al jefe del área («N1 · Jefe del área»), que la ve en la pestaña «Escaladas» de su bandeja. Desde ahí puede reasignarla y dar «Horas hábiles de gracia».</p>
 </section>
 
 <section class="tema" id="calendario">
   <h3>Calendario laboral</h3>
-  <div class="donde"><code>Calendario laboral</code><span class="rol">Administrador edita · los demás, solo lectura</span></div>
+  <div class="donde"><code>Calendario laboral</code><span class="rol">Administrador y Supervisor editan · los demás, solo lectura</span></div>
   <p>Define cuándo trabaja la empresa. Es importante porque <b>los plazos de las tareas (SLA) se cuentan en horas hábiles</b> de este calendario: una tarea de 16 horas son dos días de trabajo, no dieciséis horas de reloj.</p>
   <figure class="captura"><button type="button"><img src="img/calendario.webp" width="1150" height="823" alt="Calendario laboral con horario semanal, zona y factores de prioridad" loading="lazy"></button><figcaption><b>Calendario laboral.</b> Horario por día, zona y país, y «Factores de prioridad».</figcaption></figure>
   <ul class="lista">
@@ -389,13 +475,13 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <h4>Registrar una ausencia</h4>
   <ol class="pasos">
     <li>En «Registrar ausencia» elige «Ausencia de»: «Mía» u otra persona.</li>
-    <li>Elige al «Suplente» y las fechas «Desde» y «Hasta». Escribe el «Motivo».</li>
+    <li>Elige al «Suplente» (opcional: si lo dejas vacío se usa el predeterminado de tu rol) y las fechas «Desde» y «Hasta». Escribe el «Motivo».</li>
     <li>Pulsa «Registrar ausencia».</li>
   </ol>
   <p>Mientras dure, el suplente ve tus tareas en la pestaña «En suplencia» de su bandeja y las atiende con el aviso «Atiendes esta tarea en suplencia de …». El suplente debe tener el rol o el área de la tarea; si no, la tarea escala al jefe.</p>
   <figure class="captura"><button type="button"><img src="img/ausencias.webp" width="1150" height="823" alt="Formulario para registrar una ausencia" loading="lazy"></button><figcaption><b>Ausencias.</b> El enlace «Límites de aprobación» está arriba a la derecha.</figcaption></figure>
   <h4>Límites de aprobación</h4>
-  <p>Un administrador puede fijar el monto máximo que aprueba cada rol («Límites por rol» › «Guardar límite»). Si necesitas aprobar por encima de tu límite, completa «Pedir permiso temporal» («Monto», «Variable del proceso», «Vigente hasta», «Motivo»). Lo aprueba tu jefe de área o un administrador.</p>
+  <p>Un administrador puede fijar el monto máximo que aprueba cada rol («Límites por rol» › «Guardar límite»). Si necesitas aprobar por encima de tu límite, completa «Pedir permiso temporal» («Monto», «Variable del proceso», «Vigente hasta», «Motivo»). Lo aprueba tu jefe de área o un administrador. La variable se elige de una lista: son los campos numéricos de tus procesos activos. Un permiso o una solicitud cuya fecha pasó aparece como «Vencida».</p>
 </section>
 
 <div class="parte" id="m2"><small>Módulo</small><h2>Gestión documental</h2><p>El repositorio de la empresa, con versiones, permisos, firmas y plazos de conservación. Los documentos de cada trámite también viven aquí, en la carpeta de su expediente.</p><p><b>En el menú:</b> Documentos · Catálogos documentales · Retención documental.</p></div>
@@ -406,11 +492,12 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <figure class="captura"><button type="button"><img src="img/documentos.webp" width="1150" height="823" alt="Repositorio documental con el árbol de carpetas" loading="lazy"></button><figcaption><b>Documentos.</b> A la izquierda el árbol «Carpetas», «Compartido conmigo» y «Papelera». Arriba, los accesos a «Captura», «Accesos», «Indicadores» y «Buscar».</figcaption></figure>
   <ol class="pasos">
     <li>Pulsa «Nueva carpeta», escribe el nombre y confirma.</li>
-    <li>Entra a la carpeta y pulsa «Subir documentos». El máximo por archivo es de 100 MB, salvo que tu administrador lo cambie en Ajustes.</li>
+    <li>Entra a la carpeta y pulsa «Subir documentos». La ventana dice el tamaño máximo y los tipos de archivo que admite tu empresa (por defecto, 100 MB y cualquier tipo).</li>
     <li>Haz clic en un documento para abrir su detalle.</li>
   </ol>
   <figure class="captura"><button type="button"><img src="img/carpeta.webp" width="1150" height="823" alt="Una carpeta con un documento recién subido" loading="lazy"></button><figcaption><b>Dentro de una carpeta.</b> Arrastra los archivos a la zona de carga. Cada uno queda como un documento nuevo en versión 1.0, con sus acciones: ver, descargar, renombrar, mover y eliminar.</figcaption></figure>
   <p>El detalle tiene estas pestañas: «Versiones», «Metadatos», «Texto», «Firmas», «Compartir», «Comentarios», «Historial», «Ciclo de vida», «Gestión» e «IA». En la cabecera puedes renombrarlo, moverlo o eliminarlo.</p>
+  <div class="aviso"><b>Mover no da más permisos.</b> Si en la carpeta de destino tendrías más nivel que ahora sobre el documento (por ejemplo, una carpeta que creaste tú), Khipa no lo mueve: pídelo a quien lo administra.</div>
 </section>
 
 <section class="tema" id="versionar">
@@ -419,13 +506,14 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <p>En «Metadatos» elige el «Tipo documental», la clasificación, la prioridad y las etiquetas. Guarda: «Metadatos guardados».</p>
   <h4>Versiones</h4>
   <ol class="pasos">
-    <li>En «Versiones» pulsa «Nueva versión» y elige el archivo.</li>
-    <li>Marca «Cambio menor» para pasar de 1.0 a 1.1; sin marcar, pasa a 2.0.</li>
+    <li>En «Versiones» pulsa «Nueva versión».</li>
+    <li>Elige el «Tipo de cambio»: «Cambio menor» (de 1.0 a 1.1) o «Cambio mayor» (de 1.0 a 2.0). Algunos tipos documentales lo deciden solos y te lo dicen.</li>
+    <li>Sube el archivo: la zona de carga aparece después de elegir. Con «Guardar como borrador» no reemplaza la versión vigente hasta que la publiques.</li>
     <li>«Restaurar» una versión anterior pide un motivo y crea una versión nueva con ese contenido. Nada se borra.</li>
   </ol>
   <h4>Check-out y check-in</h4>
   <p>«Check-out» bloquea el documento para ti mientras lo editas. Los demás verán «Otra persona tiene el documento en edición (check-out)» si intentan subir una versión. «Check-in» sube tu versión y lo libera.</p>
-  <div class="aviso">En «Gestión» ves los «Estados de las versiones» (<span class="estado">Borrador</span><span class="estado v">Vigente</span><span class="estado">Reemplazada</span><span class="estado">Restaurada</span>), comparas el texto de dos versiones y activas «Avisarme de versiones mayores».</div>
+  <div class="aviso">En «Gestión» ves los «Estados de las versiones» (<span class="estado">Borrador</span><span class="estado v">Vigente</span><span class="estado">Reemplazada</span><span class="estado">Restaurada</span>), comparas el texto de dos versiones y activas «Avisarme de versiones mayores». También ahí se rompe la herencia de permisos: antes de confirmar ves quién perderá el acceso.</div>
 </section>
 
 <section class="tema" id="compartir">
@@ -433,14 +521,14 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <h4>Compartir un documento</h4>
   <ol class="pasos">
     <li>En «Compartir», elige en «Compartir con» a un usuario, un área o un rol.</li>
-    <li>Elige el «Efecto» (Permitir) y el «Nivel»: Ver, Descargar, Editar o Administrar.</li>
-    <li>Pulsa «Agregar». Verás «Se compartió con …». La persona lo encuentra en «Compartido conmigo».</li>
+    <li>Elige el «Efecto» (Permitir) y el «Nivel»: Ver (sin descargar), Descargar, Editar, Compartir o Administrar. Cada uno incluye los anteriores, y solo puedes dar hasta el tuyo.</li>
+    <li>Pulsa «Agregar». Verás «Se compartió con …». La persona lo encuentra en «Compartido conmigo». Si otra persona cambió la lista mientras tanto, Khipa te muestra la actual y conserva lo que elegiste.</li>
   </ol>
   <h4>Pedir acceso a un documento que no puedes ver</h4>
   <ol class="pasos">
     <li>Al abrirlo verás «El documento no existe o no tienes acceso.» y, debajo, el formulario para pedirlo.</li>
     <li>Elige el «Nivel» («Ver (sin descargar)», «Descargar» o «Editar») y escribe el «Motivo».</li>
-    <li>Pulsa «Solicitar acceso». El propietario o un administrador lo resuelve en «Accesos».</li>
+    <li>Pulsa «Solicitar acceso». Lo resuelve en «Accesos» quien puede compartir el documento o un administrador.</li>
   </ol>
   <figure class="captura"><button type="button"><img src="img/accesos.webp" width="1150" height="823" alt="Accesos documentales" loading="lazy"></button><figcaption><b>Accesos documentales.</b> «Solicitudes por resolver», «Mis solicitudes» y «Accesos que vencen en 7 días». Un acceso temporal se concede desde el documento, en «Gestión» › «Accesos temporales».</figcaption></figure>
 </section>
@@ -448,20 +536,20 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
 <section class="tema" id="firmas">
   <h3>Firmar y verificar una firma</h3>
   <ol class="pasos">
-    <li>Abre el documento, pestaña «Firmas», y pulsa «Firmar». Necesitas nivel Editar y que sea un PDF o una imagen.</li>
+    <li>Abre el documento, pestaña «Firmas», y pulsa «Firmar». Necesitas nivel Editar, que sea un PDF o una imagen y que el documento siga activo.</li>
     <li>Confirma. La firma «no se puede deshacer».</li>
     <li>Verás «Firmaste “…” (versión …)» y la fila con tu firma y su «Código de verificación».</li>
     <li>«Descargar con sello» baja el PDF con la hoja de firmas y un código QR.</li>
   </ol>
   <p>Cualquier persona, sin cuenta, puede comprobar la firma escaneando el QR: la página «Verificación de firma» responde «Firma válida» o «No existe una firma con ese código…».</p>
-  <div class="aviso">Para pedir la firma de varias personas, en orden o en paralelo, e incluso de personas externas a la empresa, usa «Solicitar firmas» en <a href="#facturacion">Facturación › Firmas</a>.</div>
+  <div class="aviso">Para pedir la firma de varias personas, en orden o en paralelo, e incluso de personas externas a la empresa, pulsa «Pedir firmas» en esa misma pestaña, o usa «Solicitar firmas» en <a href="#facturacion">Facturación › Firmas</a>.</div>
 </section>
 
 <section class="tema" id="colaborar">
   <h3>Comentarios y visor de PDF</h3>
   <ul class="lista">
     <li>En «Comentarios» escribes, mencionas con <span class="ruta-url">@</span>, respondes, marcas «acción requerida», y resuelves o reabres un hilo (reabrir pide «¿Por qué lo reabres?»).</li>
-    <li>«Ver» abre el visor de PDF. Sus herramientas son «Resaltar», «Rectángulo» y «Nota»; con «Guardar y comentar» la anotación queda ligada a un hilo.</li>
+    <li>«Ver» abre el visor de PDF. Sus herramientas son «Resaltar», «Rectángulo» y «Nota»; con «Guardar y comentar» la anotación queda ligada a un hilo. Al comentar sobre el PDF también puedes mencionar con @, y «Página N» en un comentario abre esa página.</li>
     <li>El mencionado recibe el aviso solo si puede ver el documento.</li>
     <li>«Historial» registra cada acción: subido, nueva versión, check-out, firmado, permisos cambiados. Desde ahí se descarga el «Informe de auditoría del documento».</li>
   </ul>
@@ -488,11 +576,13 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <ol class="pasos">
     <li>En «Canales» elige el «Tipo», escribe el «Nombre» y la «Carpeta destino».</li>
     <li>Completa lo propio del tipo (por ejemplo «Remitentes autorizados» en un canal de correo).</li>
-    <li>Pulsa «Crear canal» y copia el enlace o la dirección: «el token no se vuelve a mostrar».</li>
+    <li>Pulsa «Crear canal» y copia la dirección: «el token no se vuelve a mostrar». Es una dirección web, para compartirla (formulario público) o ponerla en el otro sistema (escáner, ERP).</li>
+    <li>Si el canal es de tipo «Correo», pulsa «Casilla» en su fila y completa «Servidor IMAP», «Puerto», «Usuario» y «Contraseña» del buzón (pídelos a quien administra el correo). Marca «Leer esta casilla» y guarda. Cada pocos minutos, los adjuntos de los correos no leídos de los «Remitentes autorizados» entran en la carpeta.</li>
   </ol>
   <figure class="captura"><button type="button"><img src="img/captura.webp" width="1150" height="823" alt="Captura documental con el formulario de canales" loading="lazy"></button><figcaption><b>Captura documental.</b> Pestañas «Canales», «Documentos capturados», «Rechazos» y «Volumen».</figcaption></figure>
+  <p>En un canal de correo, si un adjunto no se puede guardar, Khipa lo reintenta solo. Si tras varios intentos no entra, aparece en «Rechazos» con su nombre: marca el correo como no leído en la casilla para volver a intentarlo.</p>
   <h4>Papelera</h4>
-  <p>Eliminar un documento (ícono de papelera, nivel Administrar) lo quita del repositorio pero conserva su historial. En «Papelera» lo buscas y pulsas «Restaurar»; si su carpeta ya no existe, eliges dónde dejarlo.</p>
+  <p>Eliminar un documento (ícono de papelera, nivel Administrar) lo quita del repositorio pero conserva su historial. En «Papelera» lo buscas y pulsas «Restaurar»; si su carpeta ya no existe, eliges dónde dejarlo. Un documento que ya no está activo o que está en retención legal no se puede eliminar.</p>
   <div class="aviso ojo">Lo eliminado por disposición final de retención no se puede recuperar.</div>
 </section>
 
@@ -531,7 +621,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <figure class="captura"><button type="button"><img src="img/procesos.webp" width="1150" height="823" alt="Lista de procesos con filtros, versión publicada y borrador" loading="lazy"></button><figcaption><b>Procesos.</b> Cada fila muestra el estado, la «Versión publicada» y si hay un «Borrador» abierto.</figcaption></figure>
   <ul class="lista">
     <li><b>Fichas de filtro:</b> «Todos», «Con borrador», «Publicados» y «Sin publicar». A la derecha, «Activos», «Inactivos» (archivados) y «Todos».</li>
-    <li><b>Acciones de cada fila:</b> «Abrir» el editor, «Duplicar» (copia el diagrama con sus formularios y reglas) y «Archivar». Un proceso archivado no admite trámites nuevos, pero los que están en curso siguen.</li>
+    <li><b>Acciones de cada fila:</b> «Abrir» el editor, «Duplicar» (copia el diagrama con sus formularios y reglas) y «Archivar». Un proceso archivado no admite trámites nuevos, pero los que están en curso siguen. Con «Cambiar nombre y descripción» lo corriges sin crear otro; el código no cambia.</li>
     <li><b>Botones de arriba:</b> «Nuevo proceso», «Desde el catálogo» (plantillas), «Catálogo de reglas» y el interruptor «Exigir sandbox en todos los procesos», solo para administradores.</li>
   </ul>
   <p>Tienes dos caminos para crear un proceso: partir de una plantilla o dibujarlo desde cero.</p>
@@ -546,13 +636,13 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li>Abre una plantilla. Revisa sus pestañas «Diagrama», «Formularios», «Reglas» y «Versiones», y la lista «Responsables a definir».</li>
     <li>Pulsa «Instalar». Se abre un asistente de tres pasos.</li>
     <li><b>Paso 1.</b> Escribe el «Código del proceso» y el «Nombre del proceso». «Siguiente».</li>
-    <li><b>Paso 2.</b> Para cada responsable de la plantilla (por ejemplo «Jefe inmediato», «Gerencia», «Finanzas») elige un área o un usuario de tu empresa. Relaciona también los «Tipos documentales». «Siguiente».</li>
+    <li><b>Paso 2.</b> Para cada responsable de la plantilla (por ejemplo «Jefe inmediato», «Gerencia», «Finanzas») elige un rol, un área o un usuario (si lo dejas vacío, lo completas en el modelador antes de publicar). Relaciona también los «Tipos documentales». «Siguiente».</li>
     <li><b>Paso 3.</b> Revisa el resumen («Responsables elegidos: 4 de 4.») y pulsa «Instalar».</li>
     <li>Verás «Plantilla instalada». A los pocos segundos se abre el editor con el «Borrador v1», listo para ajustar y publicar.</li>
   </ol>
   <div class="par">
     <figure class="captura"><button type="button"><img src="img/plantilla.webp" width="1150" height="823" alt="Detalle de una plantilla con su diagrama" loading="lazy"></button><figcaption><b>Detalle de la plantilla.</b></figcaption></figure>
-    <figure class="captura"><button type="button"><img src="img/plantilla-instalar.webp" width="1440" height="900" alt="Asistente de instalación de una plantilla" loading="lazy"></button><figcaption><b>Asistente de instalación.</b></figcaption></figure>
+    <figure class="captura"><button type="button"><img src="img/plantilla-instalar.webp" width="720" height="378" alt="Asistente de instalación de una plantilla" loading="lazy"></button><figcaption><b>Asistente de instalación.</b></figcaption></figure>
   </div>
 </section>
 
@@ -592,7 +682,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
       <tr><td>Fin</td><td>Donde termina. Puede haber varios (por ejemplo «Aprobada» y «Rechazada»).</td><td>Su nombre.</td></tr>
     </tbody>
   </table></div>
-  <div class="aviso">El diagrama es BPMN 2.0 estándar. Puedes traer un proceso dibujado en otra herramienta con «Importar BPMN» y luego asignarle responsables y formularios.</div>
+  <div class="aviso">El diagrama es BPMN 2.0 estándar. Puedes traer un proceso dibujado en otra herramienta con «Importar BPMN» y luego asignarle responsables y formularios. Al importar sobre un borrador, reemplaza todo el diagrama: Khipa pregunta antes y te deja «Volver al diagrama anterior» mientras no salgas de la pantalla.</div>
 </section>
 
 <section class="tema" id="tarea">
@@ -632,7 +722,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <h4>Decisión exclusiva</h4>
   <ol class="pasos">
     <li>Coloca la «Decisión exclusiva» y saca una flecha hacia cada camino posible.</li>
-    <li>Haz clic en una flecha. Arma su condición con el constructor: campo, operador y valor (por ejemplo «total» «es mayor que» 5000).</li>
+    <li>Haz clic en una flecha. Arma su condición con el constructor: campo, operador y valor (por ejemplo «total» «es mayor que» 5000). Si una fila queda incompleta o con un número que no se entiende, se avisa ahí mismo que no se guardó y no puedes guardar ni publicar hasta corregirla o quitarla.</li>
     <li>Usa «Probar con datos de ejemplo» para comprobarla.</li>
     <li>Marca una de las flechas como camino por defecto: es el que se toma si ninguna condición se cumple.</li>
   </ol>
@@ -675,7 +765,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li>En el editor pulsa «Publicar». Khipa guarda y valida antes de continuar.</li>
     <li>En el diálogo «Publicar la v1» escribe el «Motivo de la publicación». Es obligatorio y queda en la versión.</li>
     <li>Si quieres que entre en vigor más adelante, marca «Programar la publicación» y elige la fecha y la hora.</li>
-    <li>Pulsa «Publicar». Verás «Versión 1 publicada». Desde ese momento se pueden iniciar trámites.</li>
+    <li>Pulsa «Publicar». Verás «Versión 1 publicada». Desde ese momento se pueden iniciar trámites. Si puedes diseñar pero no publicar, el editor te lo dice: pide que lo publique quien tenga «Publicar procesos».</li>
   </ol>
   <h4>Procesos regulados</h4>
   <p>Un administrador puede marcar un proceso como «Proceso regulado». Entonces la publicación exige una prueba de sandbox y la aprobación de <b>otro</b> administrador: el botón pasa a ser «Solicitar aprobación» y el borrador queda congelado hasta que se resuelva.</p>
@@ -687,11 +777,11 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <h3>Versiones: cambiar un proceso que ya está en uso</h3>
   <ol class="pasos">
     <li>Abre el proceso publicado. El editor está en consulta, con el botón «Nueva versión».</li>
-    <li>Pulsa «Nueva versión»: se crea el «Borrador v2». Edítalo, valídalo y publícalo como la primera vez.</li>
+    <li>Pulsa «Nueva versión»: se crea el «Borrador v2». Edítalo, valídalo y publícalo como la primera vez. Si te arrepientes, «Descartar borrador» lo quita y el proceso sigue con su versión publicada.</li>
     <li>En «Historial» › «Versiones», marca dos versiones y pulsa «Comparar» para ver qué se agregó, quitó o modificó.</li>
     <li>Si la versión nueva salió mal, «Volver a esta versión» sobre una anterior publica una copia suya como versión nueva.</li>
   </ol>
-  <div class="aviso bien"><b>Los trámites en curso no se rompen.</b> Cada instancia termina con la versión con la que empezó. La versión nueva solo aplica a los trámites que se inicien después.</div>
+  <div class="aviso bien"><b>Los trámites en curso no se rompen.</b> Cada trámite termina con la versión con la que empezó. La versión nueva solo aplica a los trámites que se inicien después.</div>
 </section>
 
 <div class="parte" id="m4"><small>Módulo</small><h2>Aprobaciones</h2><p>Donde cada persona atiende las tareas que le tocan. Es lo que la mayoría de los usuarios abre a diario.</p><p><b>En el menú:</b> Bandeja.</p></div>
@@ -724,7 +814,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
 <section class="tema" id="atender">
   <h3>Atender una tarea</h3>
   <ol class="pasos">
-    <li>Si la tarea está «En cola», pulsa «Tomar». Verás «Tomaste “…”. Está en “Mías”.». Las asignadas directamente a ti no hace falta tomarlas.</li>
+    <li>Si la tarea está «En cola», pulsa «Tomar». Verás «Tomaste “…”. Está en “Mías”.». Las asignadas directamente a ti no hace falta tomarlas. Si tomaste una por error, pulsa «Liberar» y vuelve a la cola.</li>
     <li>Abre la tarea. Llegas a la página del trámite.</li>
     <li>En «Tareas pendientes», completa el formulario de la tarea y revisa los «Datos» y el «Expediente».</li>
     <li>Pulsa el botón del resultado («Aprobar», «Rechazar», «Completar»…).</li>
@@ -744,7 +834,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li><b>«Descargar PDF de auditoría»</b> y <b>«Exportar expediente completo»</b> (un ZIP).</li>
   </ul>
   <figure class="captura"><button type="button"><img src="img/instancia-avance-larga.webp" width="1150" height="2521" alt="Trámite después de atender la primera tarea, con seguimiento y expediente" loading="lazy"></button><figcaption><b>El trámite completo, después de atender el primer paso.</b> Se ven las tareas nuevas, los datos, el seguimiento sobre el diagrama y el expediente.</figcaption></figure>
-  <div class="aviso"><b>Estados de un trámite:</b> <span class="estado">En curso</span><span class="estado a">Suspendida</span><span class="estado r">Requiere atención</span><span class="estado v">Completada</span><span class="estado r">Rechazada</span><span class="estado">Cancelada</span>. Si hay observaciones abiertas en el expediente, Khipa te pregunta antes de aprobar («Aprobar igual»).</div>
+  <div class="aviso"><b>Estados de un trámite:</b> <span class="estado">Iniciado</span><span class="estado">En curso</span><span class="estado a">Suspendido</span><span class="estado r">Requiere atención</span><span class="estado v">Completado</span><span class="estado r">Rechazado</span><span class="estado">Cancelado</span>. Si hay observaciones abiertas en el expediente, Khipa te pregunta antes de aprobar («Aprobar igual»).</div>
 </section>
 
 <section class="tema" id="rapida">
@@ -775,7 +865,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <figure class="captura"><button type="button"><img src="img/fiscal.webp" width="1150" height="823" alt="Facturación con la lista de comprobantes electrónicos" loading="lazy"></button><figcaption><b>Facturación › «Comprobantes».</b> Pestañas «Comprobantes», «Emitir», «Configuración», «Reglas fiscales», «Aprobaciones» y «Firmas».</figcaption></figure>
   <h4>Emitir un comprobante electrónico</h4>
   <ol class="pasos">
-    <li>En «Emitir» elige «Tipo», «Serie», «Fecha de emisión» y «Forma de pago».</li>
+    <li>En «Emitir» elige «Tipo», «Serie», «Fecha de emisión» (hasta 3 días atrás, salvo que tu administrador lo cambie en Ajustes) y «Forma de pago». Si no hay series, las crea en «Configuración» quien configura la facturación.</li>
     <li>Completa el «Cliente». Con RUC o DNI de Perú, la lupa consulta el padrón y llena el nombre y la dirección.</li>
     <li>En «Detalle» agrega las líneas: descripción, cantidad y «Precio sin impuesto».</li>
     <li>Pulsa «Validar» para ver los totales y las observaciones.</li>
@@ -783,6 +873,8 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   </ol>
   <p><b>Estados:</b> <span class="estado">Pendiente</span><span class="estado">En proceso</span><span class="estado a">Contingencia</span><span class="estado v">Aceptado</span><span class="estado a">Observado</span><span class="estado r">Rechazado</span><span class="estado">Anulado</span></p>
   <p>Desde la lista puedes descargar el PDF, el XML y el CDR, «Enviar al cliente», «Anular» (dentro del plazo del país; en Perú, 7 días) y bajar el «Libro de ventas del mes».</p>
+  <p><b>«Baja pendiente».</b> Después de «Anular», el comprobante lleva esta marca hasta que el facturador confirma la baja, y mientras tanto <b>sigue vigente</b>. Consulta su estado o pulsa «Reintentar baja». Solo pasa a «Anulado» cuando la baja se confirma.</p>
+  <p><b>Comprobantes con notas.</b> Una factura o boleta con notas de crédito o débito vigentes no se puede anular: en lugar del botón ves cuáles son. Anula primero esas notas; si ya pasó el plazo, corrige con otra nota. El PDF de un comprobante anulado lleva la marca de anulado.</p>
   <div class="aviso ojo"><b>«Modo simulación».</b> Si la empresa no tiene la conexión «Facturador PSE», los comprobantes los responde un simulador: no se envían a la autoridad ni tienen validez tributaria. Llevan la marca «Simulado».</div>
   <h4>Solicitar firmas a varias personas</h4>
   <ol class="pasos">
@@ -791,6 +883,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li>Agrega los firmantes: «De la empresa» o «Externo», con su nombre y correo.</li>
     <li>Pulsa «Enviar solicitud». En «Estado de las firmas» ves quién está en turno.</li>
   </ol>
+  <p>Si te piden una firma, llega a «Firmas». «Abrir el documento» muestra en otra pestaña la versión que vas a firmar, aunque no tengas permisos sobre ese documento.</p>
   <p>El firmante externo recibe un enlace, pide un código de verificación de 6 dígitos, abre el documento, dibuja su firma y pulsa «Firmar». No necesita cuenta. Un rechazo cierra toda la solicitud.</p>
 </section>
 
@@ -814,31 +907,33 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li>Pulsa «Registrar». Aparece el número del expediente y su <b>código de seguimiento</b>: entrégaselo al remitente.</li>
   </ol>
   <h4>Tramitar el expediente</h4>
-  <figure class="captura"><button type="button"><img src="img/expediente.webp" width="1150" height="1722" alt="Detalle de un expediente con sus acciones, movimientos y adjuntos" loading="lazy"></button><figcaption><b>Detalle del expediente.</b> Estado, remitente, área actual, responsable, vencimiento, «Tiempo por área», «Movimientos» y «Adjuntos».</figcaption></figure>
+  <figure class="captura"><button type="button"><img src="img/expediente.webp" width="1150" height="721" alt="Detalle de un expediente con sus acciones, movimientos y adjuntos" loading="lazy"></button><figcaption><b>Detalle del expediente.</b> Estado, remitente, área actual, responsable, vencimiento, «Tiempo por área», «Movimientos» y «Adjuntos».</figcaption></figure>
   <div class="tabla"><table>
     <thead><tr><th>Acción</th><th>Qué hace</th></tr></thead>
     <tbody>
       <tr><td>«Derivar»</td><td>Lo pasa a otra área, con responsable y comentario opcionales.</td></tr>
-      <tr><td>«Observar (suspende el plazo)»</td><td>Pide al remitente que corrija algo. El plazo legal se detiene hasta «Subsanar».</td></tr>
+      <tr><td>«Observar (suspende el plazo)»</td><td>Tiene dos campos: «Comentario interno», que el remitente no ve, y «Qué debe corregir el remitente», que sale en la consulta pública y en su correo. El plazo legal se detiene hasta «Subsanar».</td></tr>
       <tr><td>«Responder al remitente»</td><td>Resuelve el expediente y envía la respuesta por correo. No se puede deshacer.</td></tr>
       <tr><td>«Archivar»</td><td>Cierra un expediente resuelto.</td></tr>
       <tr><td>«Exportar expediente»</td><td>Descarga un ZIP con todo el expediente.</td></tr>
     </tbody>
   </table></div>
+  <p>En «Correo al remitente» ves si el correo salió o no se pudo enviar; «Reenviar correo» lo intenta otra vez.</p>
   <p><b>Estados:</b> <span class="estado">Registrado</span><span class="estado">En trámite</span><span class="estado a">Observado</span><span class="estado v">Resuelto</span><span class="estado">Archivado</span></p>
   <p>«Panel y cumplimiento» muestra cuántos expedientes están activos, por vencer, vencidos y observados, y el porcentaje resuelto dentro del plazo por tipo de trámite.</p>
 </section>
 
 <section class="tema" id="mesa-de-partes">
   <h3>Mesa de partes virtual (página pública)</h3>
-  <div class="donde"><code>/mesa-de-partes/&lt;empresa&gt;</code><span class="rol">Cualquier persona, sin cuenta</span></div>
+  <div class="donde"><code>/mesa-de-partes/&lt;número de tu empresa&gt;</code><span class="rol">Cualquier persona, sin cuenta</span></div>
+  <p>La dirección termina en el número de tu empresa: <span class="ruta-url">https://&lt;tu dirección de Khipa&gt;/mesa-de-partes/&lt;número&gt;</span>. Pide ese número a soporte de PartnerTech y publica el enlace en tu web.</p>
   <p>Es la ventanilla en línea de tu empresa. La activa un administrador en Ajustes («Mesa de partes virtual») y solo ofrece los tipos marcados «En la mesa virtual». Está en español, inglés y portugués.</p>
   <div class="par">
-    <figure class="captura"><button type="button"><img src="img/mesa-de-partes.webp" width="740" height="740" alt="Formulario público de la mesa de partes virtual" loading="lazy"></button><figcaption><b>«Presentar trámite».</b> El ciudadano elige el tipo, ve sus requisitos, llena sus datos y adjunta.</figcaption></figure>
+    <figure class="captura"><button type="button"><img src="img/mesa-de-partes.webp" width="740" height="760" alt="Formulario público de la mesa de partes virtual" loading="lazy"></button><figcaption><b>«Presentar trámite».</b> El ciudadano elige el tipo, ve sus requisitos, llena sus datos y adjunta.</figcaption></figure>
     <figure class="captura"><button type="button"><img src="img/mesa-acuse.webp" width="740" height="400" alt="Acuse con número de expediente y código de seguimiento" loading="lazy"></button><figcaption><b>El acuse.</b> Número de expediente, código de seguimiento y plazo.</figcaption></figure>
   </div>
   <ul class="lista">
-    <li><b>«Presentar trámite».</b> Al enviar recibe: «Recibimos su trámite. Número de expediente: …» y su código de seguimiento, también por correo.</li>
+    <li><b>«Presentar trámite».</b> Al enviar recibe: «Recibimos tu trámite. Número de expediente: …» y su código de seguimiento, también por correo. Si el correo no sale, la página le pide anotar el número y el código.</li>
     <li><b>«Consultar estado».</b> Con el número y el código ve el estado, el área actual, el vencimiento, la respuesta si ya existe y una barra con el plazo consumido.</li>
     <li>Lo presentado llega a la Bandeja de quien atiende ese tipo de trámite.</li>
   </ul>
@@ -853,7 +948,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <figure class="captura"><button type="button"><img src="img/comunicaciones.webp" width="1150" height="823" alt="Preferencias de notificación por tipo de evento y canal" loading="lazy"></button><figcaption><b>Comunicaciones › «Mis preferencias».</b> Para cada tipo de aviso eliges los canales, si llega al momento o en resumen, y hasta cuándo silenciarlo.</figcaption></figure>
   <h4>Para cada persona</h4>
   <ul class="lista">
-    <li><b>«Mis preferencias».</b> Marca los canales de cada aviso, elige «Al momento», «Resumen diario» o «Resumen semanal» y pulsa «Guardar».</li>
+    <li><b>«Mis preferencias».</b> Marca los canales de cada aviso, elige «Al momento», «Resumen diario» o «Resumen semanal» y pulsa «Guardar». Si la empresa fijó una regla, ves sus canales con la nota «por la regla de envío».</li>
     <li><b>«No molestar».</b> Define un horario: lo que no es urgente se guarda y llega al terminar.</li>
     <li><b>«Mi WhatsApp».</b> Escribe tu teléfono, pulsa «Enviar código», escríbelo y pulsa «Verificar».</li>
     <li><b>«Mis notificaciones».</b> El registro de lo que te enviaron.</li>
@@ -872,9 +967,9 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
 
 <section class="tema" id="indicadores">
   <h3>Indicadores</h3>
-  <div class="donde"><code>Indicadores</code><span class="rol">Administrador y jefes de área</span></div>
+  <div class="donde"><code>Indicadores</code><span class="rol">Administrador, Supervisor y jefes de área</span></div>
   <figure class="captura"><button type="button"><img src="img/indicadores.webp" width="1150" height="823" alt="Indicadores de operación" loading="lazy"></button><figcaption><b>Indicadores.</b> Elige «Desde» y «Hasta» y pulsa «Aplicar».</figcaption></figure>
-  <p>Muestra «Instancias abiertas», «Tareas vencidas abiertas», «Cerradas dentro del plazo», «Tareas cerradas», «Instancias por etapa», «Productividad» por persona y «Tiempo medio por etapa».</p>
+  <p>Muestra «Trámites abiertos», «Tareas vencidas abiertas», «Cerradas dentro del plazo», «Tareas cerradas», «Trámites por etapa», «Productividad» por persona y «Tiempo medio por etapa».</p>
 </section>
 
 <section class="tema" id="analitica">
@@ -885,10 +980,15 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <figure class="captura"><button type="button"><img src="img/movil-analitica.webp" width="390" height="844" alt="Indicadores en el móvil" loading="lazy"></button><figcaption>«Indicadores en el móvil».</figcaption></figure>
   </div>
   <ul class="lista">
-    <li><b>«Dashboard».</b> Elige el «Periodo» y filtra por proceso, área y prioridad. Seis tarjetas resumen lo activo, lo abierto, lo «Por vencer», lo vencido, el «% en plazo» y el «Riesgo inminente». Debajo: por proceso, por etapa (marca el «Cuello de botella»), por área y la tendencia. Se exporta a Excel, CSV, PDF o imagen.</li>
+    <li><b>«Dashboard».</b> Elige el «Periodo» y filtra por proceso, área y prioridad.
+      <ul>
+        <li>Arriba: lo activo, lo abierto, lo «Por vencer», lo vencido, el «% en plazo» y el «Riesgo inminente».</li>
+        <li>Debajo: el detalle por proceso, por etapa (marca el «Cuello de botella»), por área y la tendencia.</li>
+        <li>Para exportar: Excel, CSV, PDF o imagen.</li>
+      </ul></li>
     <li><b>«Cumplimiento de SLA».</b> El detalle de lo cumplido e incumplido. Un administrador de analítica puede «Justificar» un incumplimiento.</li>
-    <li><b>«Reportes».</b> «Nuevo reporte»: elige la fuente de datos, arrastra los campos a «Columnas visibles», agrega filtros y «Guardar». Luego puedes exportarlo, compartirlo («Solo lectura» o «Edición») y «Programar envío» diario, semanal o mensual.</li>
-    <li><b>«BI».</b> Emite una credencial para conectar una herramienta externa como Power BI. La llave se muestra una sola vez.</li>
+    <li><b>«Reportes».</b> Pulsa «Nuevo reporte», elige la fuente de datos, arrastra los campos a «Columnas visibles», agrega filtros y pulsa «Guardar». Después puedes exportarlo, compartirlo («Solo lectura» o «Edición») y «Programar envío» diario, semanal o mensual. Quien recibe el envío descarga ese archivo desde su aviso, aunque no tenga acceso a Analítica.</li>
+    <li><b>«BI».</b> Emite una credencial para conectar una herramienta externa como Power BI. La llave se muestra una sola vez. En «desde» y «hasta» se usa un día (AAAA-MM-DD) o una fecha con hora.</li>
   </ul>
   <div class="aviso">Sin el permiso «Ver responsables», los nombres de las personas salen anonimizados. Un jefe de área ve solo sus áreas.</div>
 </section>
@@ -899,21 +999,22 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <h3>Calidad</h3>
   <div class="donde"><code>Calidad</code><span class="rol">Todos registran · «Gestionar calidad» aprueba y configura</span></div>
   <p>Registra los incumplimientos (no conformidades), investiga su causa y comprueba que las acciones correctivas funcionaron. También lleva auditorías internas, evidencia para certificaciones (ISO 9001, ISO 27001, SOC 2) y riesgos.</p>
-  <figure class="captura"><button type="button"><img src="img/calidad-nc.webp" width="1076" height="691" alt="Lista de no conformidades" loading="lazy"></button><figcaption><b>Calidad › «No conformidades».</b> Pestañas «Indicadores», «No conformidades», «Auditorías internas», «Audit trail», «Evidencia ISO/SOC2» y «Riesgos».</figcaption></figure>
+  <figure class="captura"><button type="button"><img src="img/calidad-nc.webp" width="1150" height="823" alt="Lista de no conformidades" loading="lazy"></button><figcaption><b>Calidad › «No conformidades».</b> Pestañas «Indicadores», «No conformidades», «Auditorías internas», «Audit trail», «Evidencia ISO/SOC2» y «Riesgos».</figcaption></figure>
   <h4>El ciclo de una no conformidad</h4>
   <div class="flujo"><span>Abierta</span><i>→</i><span>En ejecución</span><i>→</i><span>Cierre solicitado</span><i>→</i><span>Cerrada</span><i>→</i><span class="d">Verificación de eficacia</span></div>
   <ol class="pasos">
     <li><b>Registrar.</b> «Registrar no conformidad»: «Título», «Descripción del hallazgo», «Tipo», «Severidad» («Crítica», «Mayor», «Menor»), «Área» y «Responsable». «Guardar».</li>
-    <li><b>Analizar.</b> El responsable la abre, escribe la «Causa raíz», elige el método («5 porqués», «Ishikawa») y pulsa «Guardar análisis».</li>
+    <li><b>Analizar.</b> El responsable la abre, escribe la «Causa raíz», elige el método («5 porqués», «Ishikawa») y pulsa «Guardar análisis». La severidad se puede corregir mientras esté abierta; queda en el historial y no mueve la fecha límite.</li>
     <li><b>Planificar.</b> En «Plan de acción» agrega cada actividad («Correctiva», «Preventiva» o «Contención») con su fecha. Al terminarla, «Completar».</li>
     <li><b>Evidenciar.</b> Adjunta evidencias: una referencia o un documento del repositorio.</li>
     <li><b>Cerrar.</b> El responsable pulsa «Solicitar cierre». Calidad pulsa «Aprobar cierre» o «Rechazar cierre» con motivo.</li>
     <li><b>Verificar.</b> Entre 30 y 90 días después, Calidad marca «Eficaz» o «No eficaz». «No eficaz» abre una no conformidad nueva vinculada.</li>
   </ol>
-  <figure class="captura"><button type="button"><img src="img/nc-detalle.webp" width="880" height="768" alt="Detalle de una no conformidad con causa raíz, plan de acción y evidencias" loading="lazy"></button><figcaption><b>Detalle de una no conformidad.</b> Causa raíz, plan de acción, evidencias, comentarios e historial.</figcaption></figure>
+  <figure class="captura"><button type="button"><img src="img/nc-detalle.webp" width="880" height="860" alt="Detalle de una no conformidad con causa raíz, plan de acción y evidencias" loading="lazy"></button><figcaption><b>Detalle de una no conformidad.</b> Causa raíz, plan de acción, evidencias, comentarios e historial.</figcaption></figure>
   <div class="aviso ojo">Para pedir el cierre hace falta la causa raíz, un plan de acción y todas sus actividades completadas. Una no conformidad crítica necesita además al menos una evidencia.</div>
   <h4>Auditor externo</h4>
-  <p>En «Evidencia ISO/SOC2» generas un «paquete de evidencia» y creas un «Enlace para auditor» con días de vigencia. El auditor lo abre sin cuenta, en solo lectura, y descarga el paquete. Puedes «Revocar» el enlace cuando quieras.</p>
+  <p>En «Evidencia ISO/SOC2» generas un «paquete de evidencia» y creas un «Enlace para auditor» con días de vigencia (la pantalla dice el máximo). El auditor lo abre sin cuenta, en solo lectura, y descarga el paquete. Puedes «Revocar» el enlace cuando quieras.</p>
+  <p><b>Auditorías internas.</b> Mientras está planificada, Calidad puede editarla, cambiar al auditor o «Cancelar auditoría» con un motivo. La evidencia manual de un control también se edita o se quita. Todo queda en el «Audit trail».</p>
 </section>
 
 <section class="tema" id="auditoria">
@@ -921,7 +1022,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <ul class="lista">
     <li><b>De un trámite:</b> en su página, «Descargar PDF de auditoría». Incluye los datos, la traza, los eventos, los documentos por etapa y las firmas.</li>
     <li><b>De un documento:</b> pestaña «Historial» e «Informe de auditoría del documento», con versiones, accesos y cambios de permisos.</li>
-    <li><b>De toda la empresa:</b> «Calidad» › «Audit trail», un registro que no se puede modificar, con verificación de integridad.</li>
+    <li><b>De toda la empresa:</b> «Calidad» › «Audit trail», un registro que no se puede modificar, con verificación de integridad. Muestra qué persona hizo cada acción; «Sistema» queda para lo automático.</li>
     <li><b>De la plataforma:</b> «Seguridad» › «Auditorías», para inicios de sesión y cambios de usuarios y roles.</li>
   </ul>
 </section>
@@ -931,7 +1032,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
 <section class="tema" id="puesta-en-marcha">
   <h3>El asistente de implementación</h3>
   <div class="donde"><code>Administración Khipa</code><span class="rol">Administrador</span></div>
-  <p>La primera vez que un administrador entra, Khipa abre solo el asistente «Implementación de Khipa». Te lleva por siete pasos y muestra tu avance en la cabecera («Onboarding de Khipa pendiente»), desde donde puedes volver a él en cualquier momento.</p>
+  <p>Mientras no confirmes la implementación, el asistente «Implementación de Khipa» se abre solo una vez al día cuando entra un administrador (se apaga en Ajustes › «Abrir el wizard al entrar»). Te lleva por siete pasos y muestra tu avance en la cabecera («Onboarding de Khipa pendiente»), desde donde puedes volver a él en cualquier momento.</p>
   <figure class="captura"><button type="button"><img src="img/administracion.webp" width="1150" height="823" alt="Asistente de implementación con la lista de pasos y el avance" loading="lazy"></button><figcaption><b>Administración Khipa › «Onboarding».</b> A la izquierda, los pasos con su estado; a la derecha, el paso que estás completando.</figcaption></figure>
   <ol class="pasos">
     <li><b>«Idioma y país»</b> (obligatorio). Elige el idioma por defecto, el país, la zona horaria y la moneda. «Guardar».</li>
@@ -943,16 +1044,16 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li><b>«Plantillas de mensaje»</b> (opcional). Adapta los textos de los avisos a tu empresa.</li>
     <li>Con los pasos obligatorios hechos, pulsa «Confirmar implementación».</li>
   </ol>
-  <div class="aviso">Los pasos opcionales se pueden «Posponer». Después de confirmar puedes volver a cualquier paso con «Volver a este paso». Las demás pestañas guardan el «Historial» de lo hecho y la «Localización» (formatos de número, moneda y fecha).</div>
+  <div class="aviso">Los pasos opcionales se pueden «Posponer». Después de confirmar puedes volver a cualquier paso con «Volver a este paso». Las demás pestañas guardan el «Historial» de lo hecho y la «Localización» (formatos de número, moneda y fecha). «Migración y exportación» sirve para llevar la configuración a otra empresa o ambiente; primero se simula, y lo que cambiaría un ajuste aparece como «Se reemplaza», con el valor de antes y el nuevo.</div>
 </section>
 
 <section class="tema" id="usuarios">
   <h3>Usuarios</h3>
-  <div class="donde"><code>Usuarios</code> (menú de administración de la plataforma)<span class="rol">Administrador</span></div>
+  <div class="donde"><code>Administrativo › Usuarios</code> (no es el módulo «Administración»)<span class="rol">Administrador</span></div>
   <ol class="pasos">
     <li>Abre «Usuarios» y pulsa «Agregar».</li>
     <li>En «Crear Nuevo Usuario» completa «Correo electrónico», «Nombres», «Apellidos», «País» y «Rol».</li>
-    <li>Pulsa «Crear». El usuario aparece como «Activo» y recibe una contraseña temporal que deberá cambiar en su primer ingreso.</li>
+    <li>Pulsa «Crear». El usuario aparece como «Activo» y recibe un correo con un enlace de un solo uso para crear su contraseña. Si no le llega, que revise el correo no deseado o use «¿Has olvidado tu contraseña?».</li>
   </ol>
   <div class="aviso">Para la mayoría de las personas basta el rol «USUARIO». Da el rol de administrador solo a quien vaya a configurar Khipa. Los nombres y apellidos deben tener entre 3 y 80 letras, sin números.</div>
 </section>
@@ -1020,7 +1121,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <li>En la lista, pulsa «Probar». Khipa llama a la URL base y te dice si respondió y en cuánto tiempo.</li>
   </ol>
   <h4>Qué poner en cada campo</h4>
-  <figure class="captura" style="max-width:520px"><button type="button"><img src="img/conexion-nueva.webp" width="620" height="624" alt="Formulario Nueva conexión con un ejemplo de ERP" loading="lazy"></button><figcaption><b>«Nueva conexión».</b> Ejemplo con datos inventados.</figcaption></figure>
+  <figure class="captura" style="max-width:520px"><button type="button"><img src="img/conexion-nueva.webp" width="620" height="570" alt="Formulario Nueva conexión" loading="lazy"></button><figcaption><b>«Nueva conexión».</b> El formulario dice qué falta para poder guardar.</figcaption></figure>
   <div class="tabla"><table>
     <thead><tr><th>Campo</th><th>Qué escribir</th><th>Ejemplo</th></tr></thead>
     <tbody>
@@ -1031,16 +1132,16 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
       <tr><td>«Secretos» › «Valor»</td><td>La clave o el token que te dio el proveedor. Se guarda cifrado y no se vuelve a mostrar.</td><td>(el que te entregaron)</td></tr>
     </tbody>
   </table></div>
-  <p>«Nuevo», junto a «Secretos», agrega una fila por cada credencial; el ícono de papelera la quita. Una conexión sin credenciales no necesita ninguna.</p>
+  <p>«Agregar secreto» agrega una fila por cada credencial; el ícono de papelera la quita. Una conexión sin credenciales no necesita ninguna.</p>
 
   <h4>Qué secretos pide cada tipo</h4>
   <div class="tabla"><table>
     <thead><tr><th>Tipo</th><th>URL base habitual</th><th>Secretos</th></tr></thead>
     <tbody>
-      <tr><td>WhatsApp Cloud API</td><td><span class="ruta-url">https://graph.facebook.com</span></td><td><span class="ruta-url">accessToken</span> token de acceso · <span class="ruta-url">phoneNumberId</span> identificador del número · <span class="ruta-url">businessAccountId</span> identificador de la cuenta de WhatsApp Business · <span class="ruta-url">appSecret</span> clave secreta de la app · <span class="ruta-url">verifyToken</span> un texto que inventas y repites en Meta al configurar el webhook</td></tr>
+      <tr><td>WhatsApp Cloud API</td><td><span class="ruta-url">https://graph.facebook.com</span></td><td><ul class="lista"><li><span class="ruta-url">accessToken</span> token de acceso</li><li><span class="ruta-url">phoneNumberId</span> identificador del número</li><li><span class="ruta-url">businessAccountId</span> identificador de la cuenta de WhatsApp Business</li><li><span class="ruta-url">appSecret</span> clave secreta de la app</li><li><span class="ruta-url">verifyToken</span> un texto que inventas y repites en Meta al configurar el webhook</li></ul></td></tr>
       <tr><td>Proveedor de IA</td><td><span class="ruta-url">https://api.anthropic.com</span></td><td><span class="ruta-url">apiKey</span> clave de la API de Claude</td></tr>
       <tr><td>Facturador PSE</td><td>La que entregue tu facturador</td><td><span class="ruta-url">apiKey</span> llave de tu empresa en el facturador</td></tr>
-      <tr><td>Servidor SFTP</td><td><span class="ruta-url">sftp://servidor:22/carpeta</span></td><td><span class="ruta-url">usuario</span> · <span class="ruta-url">clave</span> (o <span class="ruta-url">llavePrivada</span> en formato PEM; en ese caso quita la fila <span class="ruta-url">clave</span>) · <span class="ruta-url">huella</span> la huella SHA256 de la llave del servidor; pídela a quien lo administra</td></tr>
+      <tr><td>Servidor SFTP</td><td><span class="ruta-url">sftp://servidor:22/carpeta</span></td><td><span class="ruta-url">usuario</span> · <span class="ruta-url">clave</span> (o <span class="ruta-url">llavePrivada</span> en formato PEM, completa y con sus saltos de línea; basta una de las dos: quita la fila <span class="ruta-url">clave</span>) · <span class="ruta-url">huella</span> la huella SHA256 de la llave del servidor; pídela a quien lo administra</td></tr>
       <tr><td>Izipay</td><td>La de la API REST de tu comercio</td><td><span class="ruta-url">basic</span> usuario:contraseña en Base64 · <span class="ruta-url">password</span> contraseña de la API · <span class="ruta-url">hmac</span> clave HMAC-SHA256. Las dos últimas comprueban los avisos de pago</td></tr>
       <tr><td>Culqi</td><td>La de su API</td><td><span class="ruta-url">llave_secreta</span> la que empieza con <span class="ruta-url">sk_</span></td></tr>
       <tr><td>Niubiz</td><td>La de su API</td><td><span class="ruta-url">basic</span> usuario:clave en Base64</td></tr>
@@ -1081,7 +1182,7 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
     <tbody>
       <tr><td>«API y llaves»</td><td>Que otro sistema lea o escriba en Khipa.</td><td>«Nuevo» › nombre y alcances › «Guardar» › copiar la llave.</td></tr>
       <tr><td>«Webhooks»</td><td>Que Khipa avise a otro sistema cuando pasa algo.</td><td>«Nuevo» › URL https y eventos › «Guardar» › «Probar».</td></tr>
-      <tr><td>«Conectores»</td><td>Recibir y enviar datos con un ERP, contabilidad, pagos o courier.</td><td>Crear desde el catálogo, mapear campos, «Simular», «Probar conexión» y «Certificar».</td></tr>
+      <tr><td>«Conectores»</td><td>Recibir y enviar datos con un ERP, contabilidad, pagos o courier.</td><td>Elige un conector del catálogo, indica qué campo de Khipa corresponde a cada campo del otro sistema, pruébalo con «Simular» y actívalo.</td></tr>
       <tr><td>«Zapier / Make»</td><td>Automatizaciones sin programar.</td><td>Crear un cliente OAuth2 y pegar sus credenciales en Zapier o Make.</td></tr>
       <tr><td>«Pedir una integración»</td><td>Solicitar a PartnerTech una que falte.</td><td>Sistema, urgencia y qué necesitas › «Enviar».</td></tr>
     </tbody>
@@ -1138,14 +1239,15 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
       <tr><td>«Esta tarea no te corresponde.»</td><td>No eres responsable de esa tarea.</td><td>Revisa en la página del trámite quién la tiene.</td></tr>
       <tr><td>«Otra persona ya tomó esta tarea.»</td><td>Alguien de tu área la tomó de la cola antes.</td><td>Nada. Si urge, su jefe o un administrador puede liberarla.</td></tr>
       <tr><td>«Quien inició el trámite no puede atender esta tarea.»</td><td>La tarea excluye al iniciador.</td><td>Debe atenderla otra persona del área.</td></tr>
-      <tr><td>«La instancia está suspendida…»</td><td>Un administrador la detuvo.</td><td>Pide que la reanuden desde la Consola.</td></tr>
-      <tr><td>«La instancia no existe o no participas en ella.»</td><td>No tienes ninguna tarea ni la iniciaste.</td><td>Pide el enlace a quien participa, o a un administrador.</td></tr>
+      <tr><td>«El trámite está suspendido…»</td><td>Un administrador lo detuvo.</td><td>Pide que lo reanuden desde la Consola.</td></tr>
+      <tr><td>«El trámite no existe o no participas en él.»</td><td>No tienes ninguna tarea ni lo iniciaste.</td><td>Pide el enlace a quien participa, o a un administrador.</td></tr>
       <tr><td>«El documento no existe o no tienes acceso.»</td><td>No está compartido contigo.</td><td>Usa el formulario «Solicitar acceso» que aparece debajo.</td></tr>
       <tr><td>«Otra persona tiene el documento en edición (check-out)»</td><td>Está bloqueado por alguien.</td><td>Espera su check-in o pídele que lo libere.</td></tr>
       <tr><td>«El tipo documental solo admite archivos …»</td><td>La extensión no está permitida para ese tipo.</td><td>Convierte el archivo o pide ampliar las extensiones del tipo.</td></tr>
       <tr><td>«Corrige los errores del formulario.»</td><td>Falta un campo obligatorio o un valor está fuera de rango.</td><td>Revisa los campos marcados.</td></tr>
       <tr><td>«Otra persona guardó este borrador mientras lo editabas.»</td><td>Dos personas editaron el mismo proceso.</td><td>Elige «Cargar su versión» o «Guardar la mía encima».</td></tr>
       <tr><td>«La consola es para administradores y jefes de área.»</td><td>Tu rol no la usa.</td><td>Sigue tus trámites en «Seguimiento».</td></tr>
+      <tr><td>«No se pudo cargar la información.»</td><td>La lista no llegó, por ejemplo por un corte de conexión.</td><td>Pulsa «Reintentar».</td></tr>
       <tr><td>Pantalla «No tienes acceso»</td><td>Te falta el permiso de esa pantalla.</td><td>Pide el permiso a tu administrador.</td></tr>
     </tbody>
   </table></div>
@@ -1155,51 +1257,83 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   <h3>Glosario</h3>
   <div class="tabla"><table>
     <tbody>
-      <tr><td>BPMN</td><td>El estándar con el que se dibujan los diagramas de proceso.</td></tr>
+      <tr><td>API</td><td>La puerta por la que dos sistemas se comunican.</td></tr>
+      <tr><td>Área</td><td>Un equipo de la empresa, con su jefe.</td></tr>
       <tr><td>Borrador</td><td>La versión de un proceso que se está editando. No se ejecuta hasta publicarla.</td></tr>
+      <tr><td>BPM</td><td>Gestión de procesos de negocio: ordenar el trabajo en pasos con responsables y plazos.</td></tr>
+      <tr><td>BPMN</td><td>El estándar con el que se dibujan los diagramas de proceso.</td></tr>
+      <tr><td>CAPA</td><td>Acciones correctivas y preventivas de una no conformidad.</td></tr>
+      <tr><td>CDR</td><td>La constancia con que la autoridad responde a un comprobante.</td></tr>
       <tr><td>Check-out / check-in</td><td>Bloquear un documento para editarlo y liberarlo al subir la nueva versión.</td></tr>
       <tr><td>Cola</td><td>Tareas de un área que cualquiera de sus miembros puede tomar.</td></tr>
+      <tr><td>Conexión</td><td>Dirección y credenciales guardadas de otro sistema.</td></tr>
+      <tr><td>Derivar</td><td>Pasar una tarea o un expediente a otra persona o área.</td></tr>
+      <tr><td>Dictamen</td><td>El resultado de una prueba en sandbox.</td></tr>
+      <tr><td>ECM</td><td>Gestión de los documentos de la empresa.</td></tr>
       <tr><td>Escalamiento</td><td>Paso de una tarea vencida al jefe del área.</td></tr>
+      <tr><td>Etapa</td><td>Un paso del proceso.</td></tr>
       <tr><td>Expediente</td><td>Los documentos y comentarios de un trámite. En la mesa de partes, la solicitud de un remitente.</td></tr>
-      <tr><td>Instancia</td><td>Una ejecución de un proceso: un trámite concreto, con su número.</td></tr>
+      <tr><td>Jefe de área</td><td>Quien figura como «Jefe» de un área en Organización. Recibe las tareas que escalan.</td></tr>
+      <tr><td>Metadatos</td><td>Los datos que describen un documento: su tipo, clasificación, etiquetas.</td></tr>
       <tr><td>No conformidad</td><td>Un incumplimiento que Calidad registra, analiza y corrige.</td></tr>
+      <tr><td>OCR</td><td>Lectura del texto de una imagen o de un PDF escaneado.</td></tr>
       <tr><td>Proceso regulado</td><td>Proceso cuya publicación exige sandbox y la aprobación de otro administrador.</td></tr>
+      <tr><td>PSE</td><td>El proveedor que envía tus comprobantes a la autoridad.</td></tr>
       <tr><td>Retención</td><td>Tiempo que debe conservarse un tipo de documento, y qué se hace al cumplirse.</td></tr>
       <tr><td>Sandbox</td><td>Entorno de prueba que ejecuta un proceso con casos inventados, sin afectar a nadie.</td></tr>
+      <tr><td>Semáforo</td><td>El color del plazo de una tarea: a tiempo, por vencer o vencida.</td></tr>
+      <tr><td>Serie</td><td>El prefijo que numera los comprobantes (por ejemplo F001).</td></tr>
       <tr><td>SLA</td><td>El plazo de una tarea, en horas hábiles del calendario laboral.</td></tr>
       <tr><td>Suplente</td><td>Quien atiende las tareas de una persona ausente.</td></tr>
+      <tr><td>Token</td><td>Una clave larga que identifica a un sistema o un enlace. Se copia una vez y no se comparte.</td></tr>
+      <tr><td>Trámite</td><td>Una ejecución de un proceso, con su número. En textos técnicos se llama «instancia».</td></tr>
+      <tr><td>Trámite documentario</td><td>El módulo para solicitudes de personas externas. Cada una es un expediente.</td></tr>
+      <tr><td>Traza</td><td>El registro paso a paso de lo que ocurrió en un trámite.</td></tr>
+      <tr><td>Webhook</td><td>Aviso automático que Khipa envía a otro sistema cuando pasa algo.</td></tr>
+      <tr><td>Workflow</td><td>Flujo de trabajo. En Khipa, un proceso.</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section class="tema" id="comprobacion">
   <h3>Lista de comprobación: tu primer recorrido</h3>
-  <p>Marca cada paso a medida que lo completes. Las marcas se guardan en este navegador.</p>
-  <ul class="verificar" id="lista">
+  <p>Busca el grupo de lo que haces en Khipa y marca cada paso a medida que lo completes. Las marcas se guardan en este navegador.</p>
+  <div id="lista">
+  <h4>Atender y pedir trámites</h4>
+  <ul class="verificar">
     <li><label><input type="checkbox" id="c1"><span>Entré a Khipa y veo los módulos en el menú lateral.</span></label></li>
-    <li><label><input type="checkbox" id="c2"><span>Completé el asistente de implementación (idioma, sector, horario, equipo).</span></label></li>
-    <li><label><input type="checkbox" id="c3"><span>Creé los usuarios y las áreas con sus jefes y miembros.</span></label></li>
-    <li><label><input type="checkbox" id="c4"><span>Revisé el calendario laboral y creé al menos un tipo documental.</span></label></li>
+    <li><label><input type="checkbox" id="c9"><span>Inicié un trámite y lo vi en «Seguimiento».</span></label></li>
+    <li><label><input type="checkbox" id="c10"><span>Tomé y atendí una tarea desde la Bandeja.</span></label></li>
+    <li><label><input type="checkbox" id="c12"><span>Subí un documento, creé una versión nueva y lo compartí.</span></label></li>
+    <li><label><input type="checkbox" id="c13"><span>Firmé un documento y verifiqué la firma con el QR.</span></label></li>
+  </ul>
+  <h4>Diseñar procesos</h4>
+  <ul class="verificar">
     <li><label><input type="checkbox" id="c5"><span>Instalé una plantilla o dibujé un proceso desde cero.</span></label></li>
     <li><label><input type="checkbox" id="c6"><span>Asigné responsables, plazos y formularios a cada tarea.</span></label></li>
     <li><label><input type="checkbox" id="c7"><span>Validé el diagrama y lo probé en sandbox.</span></label></li>
     <li><label><input type="checkbox" id="c8"><span>Publiqué la versión 1.</span></label></li>
-    <li><label><input type="checkbox" id="c9"><span>Inicié un trámite y lo vi en «Seguimiento».</span></label></li>
-    <li><label><input type="checkbox" id="c10"><span>Tomé y atendí una tarea desde la Bandeja.</span></label></li>
-    <li><label><input type="checkbox" id="c11"><span>El trámite llegó a «Completada» y descargué su PDF de auditoría.</span></label></li>
-    <li><label><input type="checkbox" id="c12"><span>Subí un documento, creé una versión nueva y lo compartí.</span></label></li>
-    <li><label><input type="checkbox" id="c13"><span>Firmé un documento y verifiqué la firma con el QR.</span></label></li>
+  </ul>
+  <h4>Administrar la empresa</h4>
+  <ul class="verificar">
+    <li><label><input type="checkbox" id="c2"><span>Completé el asistente de implementación (idioma, sector, horario, equipo).</span></label></li>
+    <li><label><input type="checkbox" id="c3"><span>Creé los usuarios y las áreas con sus jefes y miembros.</span></label></li>
+    <li><label><input type="checkbox" id="c4"><span>Revisé el calendario laboral y creé al menos un tipo documental.</span></label></li>
+    <li><label><input type="checkbox" id="c11"><span>El trámite llegó a «Completado» y descargué su PDF de auditoría.</span></label></li>
     <li><label><input type="checkbox" id="c14"><span>Definí una política de retención.</span></label></li>
     <li><label><input type="checkbox" id="c15"><span>Usé la Consola para suspender, reanudar y reasignar.</span></label></li>
   </ul>
+  </div>
 </section>
 
-<footer>Guía de uso de Khipa · versión 1.42 de la aplicación · Las capturas provienen de un entorno de pruebas con datos de ejemplo.</footer>
+<footer>Guía de uso de Khipa · versión 1.43 de la aplicación · Las capturas provienen de un entorno de pruebas con datos de ejemplo.</footer>
 </div>
 </main>
 </div>
 
-<dialog class="lupa" id="lupa" aria-label="Captura ampliada"><button type="button" id="cerrar-lupa">Cerrar</button><img alt="" id="lupa-img"><p id="lupa-pie"></p></dialog>
+<a class="subir" href="#filtro">Índice</a>
+
+<dialog class="lupa" id="lupa" aria-label="Captura ampliada"><button type="button" id="cerrar-lupa">Cerrar</button><div class="lupa-marco" tabindex="0"><img alt="" id="lupa-img"></div><p id="lupa-pie"></p></dialog>
 
 <script>
 (function(){
@@ -1207,11 +1341,18 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   var temas = enlaces.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
 
   // Sección activa y barra de avance
-  var avance = document.getElementById('avance');
+  var avance = document.getElementById('avance'), indice = document.querySelector('.indice'), lista = document.getElementById('indice'), anterior = -1;
   function marcar(){
     var y = window.scrollY + 120, actual = 0;
     for (var i = 0; i < temas.length; i++) if (temas[i] && temas[i].offsetTop <= y) actual = i;
-    enlaces.forEach(function(a, i){ a.classList.toggle('activa', i === actual); });
+    if (actual !== anterior) {
+      anterior = actual;
+      enlaces.forEach(function(a, i){ a.classList.toggle('activa', i === actual); });
+      // El índice acompaña a la lectura: deja a la vista el enlace activo sin mover la página
+      var caja = getComputedStyle(indice).position === 'sticky' ? indice : lista;
+      var c = caja.getBoundingClientRect(), e = enlaces[actual].getBoundingClientRect();
+      if (e.top < c.top + 40 || e.bottom > c.bottom - 40) caja.scrollTop += e.top - c.top - c.height / 2;
+    }
     var total = document.documentElement.scrollHeight - window.innerHeight;
     avance.style.width = (total > 0 ? Math.min(100, window.scrollY / total * 100) : 0) + '%';
   }
@@ -1219,18 +1360,44 @@ footer{font-size:13px;color:var(--tinta-2);text-align:center;padding-top:10px}
   window.addEventListener('resize', marcar);
   marcar();
 
-  // Buscador del índice: mira el título y el texto de cada tema
-  var normal = function(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
-  var textos = temas.map(function(t){ return t ? normal(t.textContent) : ''; });
+  // Buscador del índice: todas las palabras, al inicio de palabra; primero los temas cuyo título (o sinónimos) coincide
+  var palabras = function(t){ return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(Boolean); };
+  var titulos = enlaces.map(function(a, i){
+    var h = temas[i] && temas[i].querySelector('h1,h2,h3');
+    return palabras(a.textContent + ' ' + (h ? h.textContent : '') + ' ' + (a.dataset.buscar || ''));
+  });
+  var textos = temas.map(function(t){ return t ? palabras(t.textContent) : []; });
+  var raiz = function(p){ return p.length > 4 ? p.replace(/(es|s)$/, '') : p; };   // «tareas» encuentra «tarea»
+  var tiene = function(lista, p){ return lista.some(function(w){ return w.indexOf(p) === 0; }); };
+  var VACIAS = 'de del la el los las un una mi mis en a y como que para por'.split(' ');
   var filtro = document.getElementById('filtro'), vacio = document.getElementById('sin-resultados');
+  var resultados = document.createElement('ul');
+  resultados.hidden = true;
+  lista.parentElement.insertBefore(resultados, lista);
   filtro.addEventListener('input', function(){
-    var q = normal(filtro.value.trim()), visibles = 0;
-    enlaces.forEach(function(a, i){
-      var ok = !q || normal(a.textContent).indexOf(q) >= 0 || textos[i].indexOf(q) >= 0;
-      a.parentElement.hidden = !ok; if (ok) visibles++;
+    var q = palabras(filtro.value), frase = q.join(' '), utiles = q.filter(function(p){ return VACIAS.indexOf(p) < 0; });
+    q = (utiles.length ? utiles : q).map(raiz);
+    var hallados = [];
+    if (q.length) enlaces.forEach(function(a, i){
+      if (q.every(function(p){ return tiene(titulos[i], p) || tiene(textos[i], p); }))
+        hallados.push({ a: a, orden: i - 1000 * q.filter(function(p){ return tiene(titulos[i], p); }).length - (titulos[i].join(' ').indexOf(frase) >= 0 ? 500 : 0) });
     });
-    document.querySelectorAll('#indice > div').forEach(function(g){ g.hidden = !g.querySelector('li:not([hidden])'); });
-    vacio.style.display = visibles ? 'none' : 'block';
+    hallados.sort(function(m, n){ return m.orden - n.orden; });
+    resultados.textContent = '';
+    hallados.forEach(function(h){
+      var li = document.createElement('li'), copia = h.a.cloneNode(true);
+      copia.classList.remove('activa'); li.appendChild(copia); resultados.appendChild(li);
+    });
+    resultados.hidden = !q.length; lista.hidden = !!q.length;
+    vacio.style.display = q.length && !hallados.length ? 'block' : 'none';
+  });
+
+  // En el teléfono cada fila de una tabla es una ficha: el título de la columna va junto al dato
+  document.querySelectorAll('.tabla table').forEach(function(t){
+    var cols = Array.prototype.map.call(t.querySelectorAll('thead th'), function(th){ return th.textContent; });
+    t.querySelectorAll('tbody tr').forEach(function(tr){
+      Array.prototype.forEach.call(tr.cells, function(td, i){ if (i && cols[i]) td.setAttribute('data-col', cols[i]); });
+    });
   });
 
   // Ampliar capturas

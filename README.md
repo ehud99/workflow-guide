@@ -1,6 +1,6 @@
 # Guía de uso de Khipa
 
-Manual de usuario de Khipa (procesos y gestión documental), versión 1.42.
+Manual de usuario de Khipa (procesos y gestión documental), versión 1.43.
 
 **Ver la guía:** https://ehud99.github.io/workflow-guide/
 
